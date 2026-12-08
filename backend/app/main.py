@@ -4,9 +4,18 @@ from hashlib import sha256
 from pathlib import Path
 import json
 import secrets
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Storage directory
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -48,7 +57,7 @@ def download_file(storage_name : str):
         if(file["storage_name"] == storage_name):
             file_path = STORAGE_DIR/storage_name
             if not file_path.is_file():
-                return HTTPException(404,detail="File Not Found...")
+                raise HTTPException(404,detail="File Not Found...")
             
             return FileResponse(
                 path=file_path,
@@ -68,7 +77,7 @@ def check_file(storage_name:str):
             if not file_path.is_file():
                 raise HTTPException(
                     status_code=404,
-                    details="Stored File not found"
+                    detail="Stored File not found"
                 )
             
             with open(file_path,"rb") as o_file:
@@ -78,9 +87,12 @@ def check_file(storage_name:str):
             
             digest = hasher.hexdigest()
             if(digest == file["hash"]):
-                return {"verification":"success"}
+                return {
+                    "filename":file["filename"],
+                    "verification":"success"
+                }
             else:
-                return {"verification":"failure"}
+                return {"filename":file["filename"],"verification":"failure"};
 
     raise HTTPException(404,detail="File Not Found")
 
@@ -147,3 +159,4 @@ async def upload_file(uploaded_file: UploadFile = File(...)):
 
     finally:
         await uploaded_file.close()
+

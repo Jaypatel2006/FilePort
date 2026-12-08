@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FilePort | Secure File Storage</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">⬡</span>
+            <h2>FILEPORT<span>.</span></h2>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-item active">
+                <span>▣</span> Dashboard
+            </a>
+
+            <a href="#files" class="nav-item">
+                <span>▤</span> My Files
+            </a>
+
+            <a href="#upload" class="nav-item">
+                <span>⇧</span> Upload Files
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            SYSTEM OPERATIONAL
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">FILEPORT / DASHBOARD</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                API CONNECTION
+            </div>
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <p class="eyebrow">SECURE STORAGE ENVIRONMENT</p>
+
+            <h2>Your files. <span>Your integrity.</span></h2>
+
+            <p>
+                Store, manage and verify your files using
+                cryptographic SHA-256 hashing.
+            </p>
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>TOTAL FILES</p>
+                <h2 id="total-files">--</h2>
+                <span>Files stored</span>
+            </div>
+
+            <div class="stat-card">
+                <p>TOTAL STORAGE</p>
+                <h2 id="total-storage">--</h2>
+                <span>Storage occupied</span>
+            </div>
+
+            <div class="stat-card">
+                <p>HASH ALGORITHM</p>
+                <h2 class="algorithm">SHA-256</h2>
+                <span>Cryptographic hashing</span>
+            </div>
+
+        </section>
+
+
+        <!-- Upload Section -->
+        <section class="panel upload-panel" id="upload">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FILE TRANSFER</p>
+                    <h2>Upload Files</h2>
+                </div>
+
+                <span class="tag">SECURE UPLOAD</span>
+            </div>
+
+            <div class="drop-zone" id="drop-zone">
+
+                <div class="upload-icon">⇧</div>
+
+                <h3>Drop your files here</h3>
+
+                <p>or browse files from your device</p>
+
+                <input type="file" id="file-input" hidden>
+
+                <button id="browse-btn" class="primary-btn">
+                    Browse Files
+                </button>
+
+                <p class="upload-info">
+                    Files are hashed using SHA-256 during upload.
+                </p>
+
+            </div>
+
+            <div id="upload-message"></div>
+
+        </section>
+
+
+        <!-- Files Section -->
+        <section class="panel files-panel" id="files">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STORAGE DIRECTORY</p>
+                    <h2>Your Files</h2>
+                </div>
+
+                <button id="refresh-btn" class="secondary-btn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>FILE NAME</th>
+                            <th>SIZE</th>
+                            <th>ALGORITHM</th>
+                            <th>INTEGRITY</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="file-list">
+
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Loading files...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>FILEPORT © 2026</p>
+            <p>POWERED BY SHA-256</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
